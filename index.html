@@ -417,27 +417,28 @@
       // Refresh the cart to update the delivery fee and total.
       renderCart();
     }
-    // =====================================================
-    // Reset the inputs for the checkout cart
-    // =====================================================
-
     
-      function resetCheckoutInputs() {
-        // Find the checkout form.
-        const checkoutForm = document.getElementById('checkout-form');
-      
-        // Reset all inputs in the form to their original values.
-        if (checkoutForm) {
-          checkoutForm.reset();
-        }
-      
-        // Hide the delivery address field if it is displayed.
-        const addressSection = document.getElementById('address-section');
-      
-        if (addressSection) {
-          addressSection.style.display = 'none';
-        }
-      }
+    // Reset the checkout inputs after an order is successfully placed.
+    function resetCheckoutInputs() {
+      // Clear the customer's name and phone number.
+      document.getElementById('customer-name').value = '';
+      document.getElementById('customer-phone').value = '';
+
+      // Clear the delivery address and hide its input field.
+      document.getElementById('delivery-address').value = '';
+      document.getElementById('address-field').style.display = 'none';
+
+      // Reset the fulfillment option to pickup.
+      document.querySelector('input[name="fulfillment"][value="Pickup"]').checked = true;
+
+      // Reset the date to today.
+      document.getElementById('order-date').value = `${yyyy}-${mm}-${dd}`;
+
+      // Clear the requested time and special instructions.
+      document.getElementById('order-time').value = '';
+      document.getElementById('order-notes').value = '';
+    }
+
 
 
     // =====================================================
@@ -449,7 +450,30 @@
     function placeOrder() {
       // Collect the customer's information from the order form.
       const name = document.getElementById('customer-name').value.trim();
-      const phone = document.getElementById('customer-phone').value.trim();
+      
+      // Automatically format the phone number as ###-###-####.
+      const phone = document.getElementById('customer-phone');
+  
+      phone.placeholder = '555-555-5555';
+      phone.maxLength = 12;
+      phone.pattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  
+      phone.addEventListener('input', function() {
+        // Allow numbers only and limit the input to 10 digits.
+        const digits = this.value.replace(/\D/g, '').substring(0, 10);
+  
+        // Add dashes automatically as the customer types.
+        if (digits.length > 6) {
+          this.value = digits.substring(0, 3) + '-' +
+            digits.substring(3, 6) + '-' + digits.substring(6);
+        } else if (digits.length > 3) {
+          this.value = digits.substring(0, 3) + '-' +
+            digits.substring(3);
+        } else {
+          this.value = digits;
+        }
+      });
+
 
       // Get the selected pickup or delivery option.
       const fulfillment =
@@ -471,6 +495,11 @@
           'Please enter your name, phone number, date, and requested time.',
           true
         );
+      }
+      
+      // Make sure the phone number follows the ###-###-#### pattern.
+      if (!/^\d{3}-\d{3}-\d{4}$/.test(phone)) {
+        return showNotice('Please enter a valid phone number in the format 555-555-5555.', true);
       }
 
       // Require an address when the customer chooses delivery.
@@ -511,8 +540,6 @@
       // Refresh the cart and the admin dashboard.
       renderCart();
       renderAdmin();
-      // Reset the checkout form after submitting the order.
-      resetCheckoutInputs();
 
       // Confirm the demo order and explain that no real payment occurred.
       showNotice(
@@ -520,8 +547,11 @@
         false
       );
 
-      // Clear the optional order notes field.
-      document.getElementById('order-notes').value = '';
+      // Reset the checkout inputs after the order is successfully placed.
+      resetCheckoutInputs();
+      
+      // Refresh the cart and totals using the reset pickup option.
+      renderCart();
     }
 
 
