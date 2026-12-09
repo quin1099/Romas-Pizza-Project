@@ -514,26 +514,15 @@
     // =====================================================
 
     
-<<<<<<<< HEAD:romas-pizza/public/main.html
+
+    // Submit the order to the backend server.
+    
     // Submit the order to the backend server.
     async function placeOrder() {
       // Collect the customer's checkout information.
       const name = document.getElementById('customer-name').value.trim();
       const phone = document.getElementById('customer-phone').value.trim();
       const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
-========
-    function placeOrder() {
-      // Collect the customer's information from the order form.
-      const name = document.getElementById('customer-name').value.trim();
-      const phone = document.getElementById('customer-phone').value.trim();
-
-      
-      // Get the selected pickup or delivery option.
-      const fulfillment =
-        document.querySelector('input[name="fulfillment"]:checked').value;
-
-      // Collect the delivery address, date, and requested time.
->>>>>>>> refs/remotes/origin/main:index.html
       const address = document.getElementById('delivery-address').value.trim();
       const date = document.getElementById('order-date').value;
       const time = document.getElementById('order-time').value;
@@ -550,11 +539,6 @@
           'Please enter your name, phone number, date, and requested time.',
           true
         );
-      }
-      
-      // Make sure the phone number follows the ###-###-#### pattern.
-      if (!/^\d{3}-\d{3}-\d{4}$/.test(phone)) {
-        return showNotice('Please enter a valid phone number in the format 555-555-5555.', true);
       }
 
       // Require an address for delivery orders.
@@ -608,7 +592,6 @@
         cart.splice(0, cart.length);
         renderCart();
 
-<<<<<<<< HEAD:romas-pizza/public/main.html
         // Update the staff dashboard.
         await renderAdmin();
 
@@ -636,14 +619,8 @@
           submitButton.disabled = false;
         }
       }
-========
-      // Reset the checkout inputs after the order is successfully placed.
-      resetCheckoutInputs();
-      
-      // Refresh the cart and totals using the reset pickup option.
-      renderCart();
->>>>>>>> refs/remotes/origin/main:index.html
     }
+
 
 
 
