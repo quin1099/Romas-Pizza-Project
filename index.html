@@ -75,12 +75,78 @@
       </section>
     </div>
 
-    <section class="content admin" id="staff">
-      <div class="section-head"><div><div class="eyebrow">For the team</div><h2>Staff order dashboard</h2><p>A simple preview of how restaurant staff could monitor incoming orders.</p></div><button class="secondary" onclick="renderAdmin()">Refresh dashboard</button></div>
-      <div class="admin-grid"><div class="stat"><small>Orders in this demo</small><strong id="stat-orders">0</strong></div><div class="stat"><small>Items ordered</small><strong id="stat-items">0</strong></div><div class="stat"><small>Demo order value</small><strong id="stat-sales">$0.00</strong></div></div>
-      <div class="order-table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Fulfillment</th><th>Requested time</th><th>Status</th></tr></thead><tbody id="admin-orders"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">No demo orders yet. Submit an order to see it here.</td></tr></tbody></table></div>
-      <p class="admin-note">Project note: This dashboard is a front-end demonstration. A production version would connect to the Node/Express API and MongoDB, use real authentication for staff, and save orders persistently.</p>
-    </section>
+      <!-- Staff Order Dashboard -->
+      <section class="content admin" id="staff">
+      
+          <!-- Dashboard heading and refresh button -->
+          <div class="section-head">
+      
+              <div>
+                  <div class="eyebrow">For the team</div>
+      
+                  <h2>Staff order dashboard</h2>
+      
+                  <p>
+                      A simple preview of how restaurant staff could
+                      monitor incoming orders.
+                  </p>
+              </div>
+      
+              <!-- Refresh the dashboard information -->
+              <button class="secondary" onclick="renderAdmin()">
+                  Refresh dashboard
+              </button>
+          </div>
+          <!-- Summary cards displaying order statistics -->
+          <div class="admin-grid">
+              <!-- Total number of orders -->
+              <div class="stat">
+                  <small>Orders in this demo</small>
+                  <strong id="stat-orders">0</strong>
+              </div>
+              <!-- Total number of items ordered -->
+              <div class="stat">
+                  <small>Items ordered</small>
+                  <strong id="stat-items">0</strong>
+              </div>
+              <!-- Total value of demo orders -->
+              <div class="stat">
+                  <small>Demo order value</small>
+                  <strong id="stat-sales">$0.00</strong>
+              </div>
+          </div>
+          <!-- Table displaying incoming customer orders -->
+          <div class="order-table-wrap">
+              <table>
+                  <!-- Column headings -->
+                  <thead>
+                      <tr>
+                          <th>Order</th>
+                          <th>Customer</th>
+                          <th>Fulfillment</th>
+                          <th>Requested time</th>
+                          <th>Status</th>
+                      </tr>
+                  </thead>
+                  <!-- Order information appears here -->
+                  <tbody id="admin-orders">
+                      <!-- Default message when there are no orders -->
+                      <tr>
+                          <td
+                              colspan="5"
+                              style="text-align: center;
+                                     color: var(--muted);
+                                     padding: 24px;"
+                          >
+                              No demo orders yet.
+                              Submit an order to see it here.
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>      
+          </div>
+          <!-- Project information and future development notes -->
+      </section>
   </main>
 
   <footer><div class="footer-inner"><div><strong>ROMA'S PIZZA</strong><p>Good food, good company, one slice at a time.</p></div><div class="footer-links"><a href="#menu">Menu</a><a href="#order">Order online</a><a href="#staff">Staff dashboard</a></div><small>© <span id="year"></span> Roma's Pizza • Student project demo</small></div></footer>
@@ -417,6 +483,28 @@
       // Refresh the cart to update the delivery fee and total.
       renderCart();
     }
+    
+    // Reset the checkout inputs after an order is successfully placed.
+    function resetCheckoutInputs() {
+      // Clear the customer's name and phone number.
+      document.getElementById('customer-name').value = '';
+      document.getElementById('customer-phone').value = '';
+
+      // Clear the delivery address and hide its input field.
+      document.getElementById('delivery-address').value = '';
+      document.getElementById('address-field').style.display = 'none';
+
+      // Reset the fulfillment option to pickup.
+      document.querySelector('input[name="fulfillment"][value="Pickup"]').checked = true;
+
+      // Reset the date to today.
+      document.getElementById('order-date').value = `${yyyy}-${mm}-${dd}`;
+
+      // Clear the requested time and special instructions.
+      document.getElementById('order-time').value = '';
+      document.getElementById('order-notes').value = '';
+    }
+
 
 
     // =====================================================
@@ -426,12 +514,26 @@
     // =====================================================
 
     
+<<<<<<<< HEAD:romas-pizza/public/main.html
     // Submit the order to the backend server.
     async function placeOrder() {
       // Collect the customer's checkout information.
       const name = document.getElementById('customer-name').value.trim();
       const phone = document.getElementById('customer-phone').value.trim();
       const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+========
+    function placeOrder() {
+      // Collect the customer's information from the order form.
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+
+      
+      // Get the selected pickup or delivery option.
+      const fulfillment =
+        document.querySelector('input[name="fulfillment"]:checked').value;
+
+      // Collect the delivery address, date, and requested time.
+>>>>>>>> refs/remotes/origin/main:index.html
       const address = document.getElementById('delivery-address').value.trim();
       const date = document.getElementById('order-date').value;
       const time = document.getElementById('order-time').value;
@@ -448,6 +550,11 @@
           'Please enter your name, phone number, date, and requested time.',
           true
         );
+      }
+      
+      // Make sure the phone number follows the ###-###-#### pattern.
+      if (!/^\d{3}-\d{3}-\d{4}$/.test(phone)) {
+        return showNotice('Please enter a valid phone number in the format 555-555-5555.', true);
       }
 
       // Require an address for delivery orders.
@@ -501,6 +608,7 @@
         cart.splice(0, cart.length);
         renderCart();
 
+<<<<<<<< HEAD:romas-pizza/public/main.html
         // Update the staff dashboard.
         await renderAdmin();
 
@@ -528,6 +636,13 @@
           submitButton.disabled = false;
         }
       }
+========
+      // Reset the checkout inputs after the order is successfully placed.
+      resetCheckoutInputs();
+      
+      // Refresh the cart and totals using the reset pickup option.
+      renderCart();
+>>>>>>>> refs/remotes/origin/main:index.html
     }
 
 
@@ -552,6 +667,29 @@
       // Make the message visible.
       notice.classList.add('show');
     }
+
+     // Automatically format the phone number as ###-###-####.
+      const phoneInput = document.getElementById('customer-phone');
+      
+      phoneInput.placeholder = '555-555-5555';
+      phoneInput.maxLength = 12;
+      phoneInput.pattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+      
+      phoneInput.addEventListener('input', function() {
+        // Allow numbers only and limit the input to 10 digits.
+        const digits = this.value.replace(/\D/g, '').substring(0, 10);
+      
+        // Add dashes automatically as the customer types.
+        if (digits.length > 6) {
+          this.value = digits.substring(0, 3) + '-' +
+            digits.substring(3, 6) + '-' + digits.substring(6);
+        } else if (digits.length > 3) {
+          this.value = digits.substring(0, 3) + '-' +
+            digits.substring(3);
+        } else {
+          this.value = digits;
+        }
+      });
 
 
     // =====================================================
