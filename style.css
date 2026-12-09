@@ -1,0 +1,925 @@
+
+/* =========================================================
+   1. COLOR VARIABLES
+   These variables store the main colors used throughout
+   the website so they can be changed in one place.
+   ========================================================= */
+
+:root {
+  --red: #b72b2b;        /* Main red color */
+  --red-dark: #8f1d1d;   /* Darker red for hover effects */
+  --cream: #fff8ef;      /* Main page background */
+  --gold: #f0b84b;       /* Gold accent color */
+  --ink: #262322;        /* Main text color */
+  --muted: #716a65;      /* Secondary text color */
+  --card: #fff;          /* Card background color */
+  --line: #eadfd4;       /* Borders and divider lines */
+  --green: #2f7652;      /* Green accent for success messages */
+}
+
+
+/* =========================================================
+   2. GLOBAL STYLES
+   Set consistent sizing, smooth scrolling, fonts, and
+   default behavior for buttons and form elements.
+   ========================================================= */
+
+/* Include padding and borders in element dimensions */
+* {
+  box-sizing: border-box;
+}
+
+/* Make scrolling between page sections smooth */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Set the default page appearance */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+/* Make form controls use the same font as the page */
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* Show that buttons can be clicked */
+button {
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   3. TOP ANNOUNCEMENT BAR
+   Styles the narrow message bar at the very top of the page.
+   ========================================================= */
+
+.topbar {
+  background: #291b18;
+  color: #fff;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   4. HEADER AND NAVIGATION
+   Creates the sticky header, logo, navigation links,
+   and shopping cart button.
+   ========================================================= */
+
+/* Keep the header visible when the user scrolls */
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Center the navigation content and arrange items in a row */
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+/* Arrange the logo and business name together */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--red-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Style the circular logo */
+.logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  border: 3px solid var(--gold);
+  font-size: 1.3rem;
+}
+
+/* Arrange navigation links horizontally */
+.navlinks {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Style each navigation link */
+.navlinks a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Change link color when the mouse hovers over it */
+.navlinks a:hover {
+  color: var(--red);
+}
+
+/* Style the main buttons and cart button */
+.cart-button,
+.primary {
+  border: 0;
+  background: var(--red);
+  color: white;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 800;
+}
+
+/* Darken the main buttons when hovered over */
+.cart-button:hover,
+.primary:hover {
+  background: var(--red-dark);
+}
+
+
+/* =========================================================
+   5. HERO SECTION
+   Styles the main introduction area, headline, description,
+   and buttons shown near the top of the website.
+   ========================================================= */
+
+/* Place the introduction and artwork side by side */
+.hero {
+  max-width: 1180px;
+  margin: auto;
+  padding: 58px 22px 44px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 34px;
+}
+
+/* Style the small uppercase heading above the main title */
+.eyebrow {
+  color: var(--red);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 0.76rem;
+}
+
+/* Style the main page headline */
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 1.02;
+  margin: 13px 0 18px;
+  letter-spacing: -2px;
+}
+
+/* Highlight selected words in the headline */
+h1 span {
+  color: var(--red);
+}
+
+/* Style the introductory paragraph */
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 530px;
+  font-size: 1.08rem;
+}
+
+/* Arrange the hero buttons and allow them to wrap */
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+/* Style the secondary hero button */
+.secondary {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   6. HERO FOOD ARTWORK
+   Creates the decorative pizza illustration using CSS
+   gradients, borders, shadows, and positioning.
+   ========================================================= */
+
+/* Create the large background behind the pizza */
+.hero-art {
+  min-height: 330px;
+  border-radius: 28px;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #f9d98c 0 28%,
+    #d77a38 29% 30%,
+    #b72b2b 31% 62%,
+    #8f1d1d 63%
+  );
+  display: grid;
+  place-items: center;
+  box-shadow: 0 22px 55px #6f2a1e24;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Draw the pizza using layered radial gradients */
+.pizza {
+  width: min(74%, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 14px solid #e7a24d;
+  background:
+    radial-gradient(circle at 20% 28%, #a92a24 0 4%, transparent 4.5%),
+    radial-gradient(circle at 62% 22%, #a92a24 0 4%, transparent 4.5%),
+    radial-gradient(circle at 72% 66%, #a92a24 0 4%, transparent 4.5%),
+    radial-gradient(circle at 34% 72%, #a92a24 0 4%, transparent 4.5%),
+    radial-gradient(circle at 48% 48%, #a92a24 0 4%, transparent 4.5%),
+    radial-gradient(circle at 40% 30%, #f8e3a0 0 8%, transparent 8.5%),
+    radial-gradient(circle at 25% 55%, #f8e3a0 0 8%, transparent 8.5%),
+    radial-gradient(circle at 65% 45%, #f8e3a0 0 8%, transparent 8.5%),
+    radial-gradient(circle at 55% 76%, #f8e3a0 0 8%, transparent 8.5%),
+    #e9b94f;
+  box-shadow: 0 12px 22px #4b171744;
+  transform: rotate(-12deg);
+}
+
+/* Add a floating label to the artwork */
+.art-label {
+  position: absolute;
+  bottom: 22px;
+  right: 20px;
+  background: #fff;
+  color: var(--red-dark);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-weight: 900;
+  box-shadow: 0 8px 22px #4b171722;
+}
+
+
+/* =========================================================
+   7. FEATURE HIGHLIGHTS
+   Styles the row of feature cards displayed below the hero.
+   ========================================================= */
+
+/* Arrange the feature cards in three equal columns */
+.features {
+  max-width: 1136px;
+  margin: 0 auto 24px;
+  padding: 0 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* Style each individual feature card */
+.feature {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Create the background and size for each feature icon */
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #fff0d1;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Put feature titles on their own lines */
+.feature strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Use a softer color for supporting feature text */
+.feature small {
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   8. GENERAL CONTENT SECTIONS
+   Sets the shared width, spacing, and headings for sections
+   throughout the page.
+   ========================================================= */
+
+/* Center content sections and add internal spacing */
+section.content {
+  max-width: 1136px;
+  padding: 48px 22px;
+  margin: auto;
+}
+
+/* Arrange a section heading and its supporting text */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* Style second-level headings */
+h2 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  letter-spacing: -0.6px;
+}
+
+/* Style the descriptive text beneath section headings */
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   9. MENU GRID AND FOOD CARDS
+   Displays menu items in a three-column grid and styles
+   their artwork, descriptions, prices, and add buttons.
+   ========================================================= */
+
+/* Arrange menu cards in three equal columns */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Style each menu card */
+.menu-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Create the artwork area at the top of each food card */
+.food-art {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  background: linear-gradient(135deg, #ffe9c0, #f9c6a0);
+}
+
+/* Give the second menu item a different background */
+.menu-card:nth-child(2) .food-art {
+  background: linear-gradient(135deg, #f5d2aa, #f6a6a0);
+}
+
+/* Give the third menu item a different background */
+.menu-card:nth-child(3) .food-art {
+  background: linear-gradient(135deg, #e6e9bd, #f4d99e);
+}
+
+/* Give the fourth menu item a different background */
+.menu-card:nth-child(4) .food-art {
+  background: linear-gradient(135deg, #f3c9b0, #f8e5b5);
+}
+
+/* Give the fifth menu item a different background */
+.menu-card:nth-child(5) .food-art {
+  background: linear-gradient(135deg, #f9d4a6, #e9b1a1);
+}
+
+/* Give the sixth menu item a different background */
+.menu-card:nth-child(6) .food-art {
+  background: linear-gradient(135deg, #f7e2a9, #d5dfb2);
+}
+
+/* Arrange the information inside each menu card */
+.menu-info {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Style menu item names */
+.menu-info h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+/* Style menu descriptions and let them fill available space */
+.menu-info p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Place the price and add button on the same row */
+.menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Make menu prices stand out */
+.price {
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+/* Style the button used to add an item to the order */
+.add {
+  border: 0;
+  border-radius: 999px;
+  background: #fff0ed;
+  color: var(--red-dark);
+  padding: 10px 13px;
+  font-weight: 900;
+}
+
+/* Change the add button when hovered over */
+.add:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+
+/* =========================================================
+   10. ORDERING SECTION
+   Styles the order area background and the layout for
+   the customer order form and shopping cart.
+   ========================================================= */
+
+/* Separate the ordering area from surrounding sections */
+.order-area {
+  background: #f5e9dc;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Place the order form and cart side by side */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Create white panels for the form and cart */
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+}
+
+/* Style panel headings */
+.panel h3 {
+  margin: 0 0 8px;
+}
+
+/* Style supporting text inside panels */
+.panel .sub {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+/* Stack each form label and input vertically */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+/* Make form labels easy to identify */
+.field label {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* Style text inputs and dropdown menus */
+.field input,
+.field select {
+  border: 1px solid #d9cec3;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fffdfa;
+  width: 100%;
+}
+
+/* Arrange two form choices next to each other */
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Style individual selectable options */
+.choice {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  background: #fffdfa;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+/* Use the main red color for selected form controls */
+.choice input {
+  accent-color: var(--red);
+}
+
+
+/* =========================================================
+   11. SHOPPING CART
+   Styles the cart items, quantity controls, empty-cart
+   message, and price totals.
+   ========================================================= */
+
+/* Stack cart items with consistent spacing */
+.cart-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+/* Display a message when the cart contains no items */
+.empty {
+  border: 1px dashed #d8c7b7;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Arrange each cart item and its controls */
+.cart-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0e7df;
+}
+
+/* Display the cart item name on its own line */
+.cart-line strong {
+  display: block;
+}
+
+/* Make secondary cart details less prominent */
+.cart-line small {
+  color: var(--muted);
+}
+
+/* Arrange quantity buttons and quantity text horizontally */
+.quantity {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Style the increase and decrease quantity buttons */
+.quantity button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-weight: 900;
+}
+
+/* Separate the total amounts from the cart items */
+.totals {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Place each total label and amount on opposite sides */
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+/* Emphasize the final order total */
+.total-row.grand {
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+/* Make a button fill the available width */
+.full {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Style the confirmation message after an order action */
+.notice {
+  display: none;
+  background: #e8f5ed;
+  color: #22583b;
+  padding: 13px 15px;
+  border-radius: 10px;
+  margin-top: 14px;
+  line-height: 1.45;
+}
+
+/* Show the notice when JavaScript adds the "show" class */
+.notice.show {
+  display: block;
+}
+
+
+/* =========================================================
+   12. ADMIN DASHBOARD
+   Styles the statistics cards and supporting information
+   used in the website's administrative section.
+   ========================================================= */
+
+/* Give the admin section a white background */
+.admin {
+  background: #fff;
+}
+
+/* Arrange dashboard statistics in three columns */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+
+/* Style each individual statistics card */
+.stat {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffaf5;
+}
+
+/* Style the smaller label above each statistic */
+.stat small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Make the main statistic number larger */
+.stat strong {
+  font-size: 1.7rem;
+}
+
+/* Style explanatory text in the admin section */
+.admin-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   13. ORDER TABLE
+   Styles the table used to display order information.
+   The wrapper allows horizontal scrolling when necessary.
+   ========================================================= */
+
+/* Allow the table to scroll horizontally on small screens */
+.order-table-wrap {
+  overflow-x: auto;
+}
+
+/* Set the table width and combine adjacent borders */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+/* Style table cells and add dividing lines */
+th,
+td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+/* Style the table column headings */
+th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* Create a rounded label for an order status */
+.status {
+  background: #fff0d1;
+  color: #825412;
+  border-radius: 999px;
+  padding: 6px 9px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   14. FOOTER
+   Styles the bottom of the website, including its text
+   and navigation links.
+   ========================================================= */
+
+/* Create the dark background for the footer */
+footer {
+  background: #291b18;
+  color: #fff;
+  padding: 30px 22px;
+}
+
+/* Center and arrange the footer content */
+.footer-inner {
+  max-width: 1136px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Style the footer description text */
+footer p {
+  margin: 6px 0 0;
+  color: #d8c8bf;
+  font-size: 0.9rem;
+}
+
+/* Arrange footer links in a row */
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+/* Style links in the footer */
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   15. MODAL WINDOW
+   Styles the popup window, its dark background overlay,
+   heading, and close button.
+   ========================================================= */
+
+/* Cover the screen with a dark overlay behind the popup */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #1c100dcc;
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Display the overlay when JavaScript adds the "show" class */
+.modal-backdrop.show {
+  display: flex;
+}
+
+/* Style the popup itself and keep it within the screen */
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+/* Arrange the popup heading and close button */
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* Remove extra space around the popup heading */
+.modal-head h3 {
+  margin: 0;
+}
+
+/* Style the circular popup close button */
+.close {
+  border: 0;
+  background: #f4eee8;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1.1rem;
+}
+
+
+/* =========================================================
+   16. TOPPING SELECTION
+   Organizes the available toppings into a two-column grid
+   and styles each selectable topping.
+   ========================================================= */
+
+/* Arrange topping options in two columns */
+.topping-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+
+/* Style each topping choice and its checkbox */
+.topping {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* Use the main red color for topping checkboxes */
+.topping input {
+  accent-color: var(--red);
+}
+
+@media (max-width:800px) {
+    .navlinks { display:none; }
+    .hero { grid-template-columns:1fr; padding-top:38px; }
+    .hero-art { min-height:260px; }
+    .features { grid-template-columns:1fr; }
+    .menu-grid { grid-template-columns:repeat(2,1fr); }
+    .order-layout { grid-template-columns:1fr; }
+    .admin-grid { grid-template-columns:1fr; }
+    }
+@media (max-width:520px) {
+    .menu-grid { grid-template-columns:1fr; }
+    .section-head { align-items:start; flex-direction:column; }
+    .brand { font-size:1.05rem; }
+    .cart-button { padding:10px 12px; }
+    h1 { letter-spacing:-1.3px; }
+    .choice-row { grid-template-columns:1fr; }
+}
