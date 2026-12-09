@@ -447,34 +447,13 @@
     // save the demo order, clear the cart, and show a message.
     // =====================================================
 
+    
     function placeOrder() {
       // Collect the customer's information from the order form.
       const name = document.getElementById('customer-name').value.trim();
-      
-      // Automatically format the phone number as ###-###-####.
       const phone = document.getElementById('customer-phone').value.trim();
-  
-      phone.placeholder = '555-555-5555';
-      phone.maxLength = 12;
-      phone.pattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
-  
-      phone.addEventListener('input', function() {
-        // Allow numbers only and limit the input to 10 digits.
-        const digits = this.value.replace(/\D/g, '').substring(0, 10);
-  
-        // Add dashes automatically as the customer types.
-        if (digits.length > 6) {
-          this.value = digits.substring(0, 3) + '-' +
-            digits.substring(3, 6) + '-' + digits.substring(6);
-        } else if (digits.length > 3) {
-          this.value = digits.substring(0, 3) + '-' +
-            digits.substring(3);
-        } else {
-          this.value = digits;
-        }
-      });
 
-
+      
       // Get the selected pickup or delivery option.
       const fulfillment =
         document.querySelector('input[name="fulfillment"]:checked').value;
@@ -575,6 +554,29 @@
       // Make the message visible.
       notice.classList.add('show');
     }
+
+     // Automatically format the phone number as ###-###-####.
+      const phoneInput = document.getElementById('customer-phone');
+      
+      phoneInput.placeholder = '555-555-5555';
+      phoneInput.maxLength = 12;
+      phoneInput.pattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+      
+      phoneInput.addEventListener('input', function() {
+        // Allow numbers only and limit the input to 10 digits.
+        const digits = this.value.replace(/\D/g, '').substring(0, 10);
+      
+        // Add dashes automatically as the customer types.
+        if (digits.length > 6) {
+          this.value = digits.substring(0, 3) + '-' +
+            digits.substring(3, 6) + '-' + digits.substring(6);
+        } else if (digits.length > 3) {
+          this.value = digits.substring(0, 3) + '-' +
+            digits.substring(3);
+        } else {
+          this.value = digits;
+        }
+      });
 
 
     // =====================================================
