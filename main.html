@@ -425,26 +425,24 @@
     // save the demo order, clear the cart, and show a message.
     // =====================================================
 
-    function placeOrder() {
-      // Collect the customer's information from the order form.
+    
+    // Submit the order to the backend server.
+    async function placeOrder() {
+      // Collect the customer's checkout information.
       const name = document.getElementById('customer-name').value.trim();
       const phone = document.getElementById('customer-phone').value.trim();
-
-      // Get the selected pickup or delivery option.
-      const fulfillment =
-        document.querySelector('input[name="fulfillment"]:checked').value;
-
-      // Collect the delivery address, date, and requested time.
+      const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
       const address = document.getElementById('delivery-address').value.trim();
       const date = document.getElementById('order-date').value;
       const time = document.getElementById('order-time').value;
+      const notes = document.getElementById('order-notes').value.trim();
 
-      // Prevent checkout if the cart is empty.
+      // Make sure the cart is not empty.
       if (!cart.length) {
         return showNotice('Please add at least one item to your cart.', true);
       }
 
-      // Make sure the required customer information is provided.
+      // Make sure the required fields are completed.
       if (!name || !phone || !date || !time) {
         return showNotice(
           'Please enter your name, phone number, date, and requested time.',
@@ -452,54 +450,86 @@
         );
       }
 
-      // Require an address when the customer chooses delivery.
+      // Require an address for delivery orders.
       if (fulfillment === 'Delivery' && !address) {
         return showNotice('Please enter a delivery address.', true);
       }
 
-      // Calculate the subtotal for all items in the order.
-      const subtotal = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity, 0
-      );
+      // Prevent customers from submitting the same order twice.
+      const submitButton = document.querySelector('#order button.primary.full');
 
-      // Calculate the estimated total, including 8% tax
-      // and the delivery fee when delivery is selected.
-      const total = subtotal + subtotal * .08
-        + (fulfillment === 'Delivery' ? 3 : 0);
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
 
-      // Create a new order record with customer and order details.
-      const order = {
-        id: nextOrderId++, // Assign an order number and increment it.
-        name,              // Store the customer's name.
-        phone,             // Store the customer's phone number.
-        fulfillment,       // Store pickup or delivery.
-        address,           // Store the delivery address, if applicable.
-        date,              // Store the requested order date.
-        time,              // Store the requested order time.
-        items: cart.reduce((sum, item) => sum + item.quantity, 0),
-        total,             // Store the estimated order total.
-        status: 'Received' // Set the initial order status.
-      };
+      try {
+        // Send the order information to the server.
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            customerName: name,
+            phone,
+            fulfillment,
+            address,
+            date,
+            time,
+            notes,
 
-      // Add the newest order to the beginning of the orders array.
-      orders.unshift(order);
+            // Send each cart item's name, quantity, and customizations.
+            items: cart.map(item => ({
+              name: item.name,
+              quantity: item.quantity,
+              description: item.description || ''
+            }))
+          })
+        });
 
-      // Empty the cart after the order is placed.
-      cart.splice(0, cart.length);
+        const result = await response.json();
 
-      // Refresh the cart and the admin dashboard.
-      renderCart();
-      renderAdmin();
+        // Display an error if the server rejects the order.
+        if (!response.ok) {
+          return showNotice(
+            result.error || 'Your order could not be submitted.',
+            true
+          );
+        }
 
-      // Confirm the demo order and explain that no real payment occurred.
-      showNotice(
-        `Demo order #${order.id} received for ${name}! ${fulfillment} requested for ${date} at ${time}. Estimated total: ${money(total)}. No real order or payment was sent.`,
-        false
-      );
+        // Empty the cart after the server confirms the order.
+        cart.splice(0, cart.length);
+        renderCart();
 
-      // Clear the optional order notes field.
-      document.getElementById('order-notes').value = '';
+        // Update the staff dashboard.
+        await renderAdmin();
+
+        // Display the order confirmation.
+        showNotice(
+          `Order #${result.order.id} received for ${name}! ` +
+          `Total: ${money(result.order.total)}.`,
+          false
+        );
+
+        // Clear the notes field after successful checkout.
+        document.getElementById('order-notes').value = '';
+
+      } catch (error) {
+        console.error('Order submission failed:', error);
+
+        showNotice(
+          'Could not connect to the order server. Make sure the server is running.',
+          true
+        );
+
+      } finally {
+        // Allow the customer to submit again.
+        if (submitButton) {
+          submitButton.disabled = false;
+        }
+      }
     }
+
 
 
     // =====================================================
@@ -530,35 +560,73 @@
     // total demo sales, and a table of submitted orders.
     // =====================================================
 
-    function renderAdmin() {
-      // Display the total number of orders received.
-      document.getElementById('stat-orders').textContent = orders.length;
-
-      // Calculate and display the number of items across all orders.
-      document.getElementById('stat-items').textContent =
-        orders.reduce((sum, o) => sum + o.items, 0);
-
-      // Add together all order totals to display demo sales.
-      document.getElementById('stat-sales').textContent =
-        money(orders.reduce((sum, o) => sum + o.total, 0));
-
-      // Find the table body where order information will appear.
+    
+    // Load orders and statistics into the staff dashboard.
+    async function renderAdmin() {
       const body = document.getElementById('admin-orders');
 
-      // Display each order in a table row, or show a message
-      // if no demo orders have been placed.
-      body.innerHTML = orders.length
-        ? orders.map(o =>
-          `<tr>
-            <td><strong>#${o.id}</strong></td>
-            <td>${escapeHTML(o.name)}</td>
-            <td>${o.fulfillment}</td>
-            <td>${escapeHTML(o.date)} · ${escapeHTML(o.time)}</td>
-            <td><span class="status">${o.status}</span></td>
-          </tr>`
-        ).join('')
-        : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">No demo orders yet. Submit an order to see it here.</td></tr>';
+      try {
+        // Retrieve the order list and dashboard statistics.
+        const [ordersResponse, statsResponse] = await Promise.all([
+          fetch('/api/orders'),
+          fetch('/api/admin/stats')
+        ]);
+
+        if (!ordersResponse.ok || !statsResponse.ok) {
+          throw new Error('Could not load dashboard data.');
+        }
+
+        const serverOrders = await ordersResponse.json();
+        const stats = await statsResponse.json();
+
+        // Update the dashboard statistics.
+        document.getElementById('stat-orders').textContent =
+          stats.orderCount;
+
+        document.getElementById('stat-items').textContent =
+          stats.itemCount;
+
+        document.getElementById('stat-sales').textContent =
+          money(stats.sales);
+
+        // Display orders in the dashboard table.
+        body.innerHTML = serverOrders.length
+          ? serverOrders.map(order => `
+              <tr>
+                <td><strong>#${escapeHTML(order.id)}</strong></td>
+                <td>${escapeHTML(order.customerName)}</td>
+                <td>${escapeHTML(order.fulfillment)}</td>
+                <td>
+                  ${escapeHTML(order.date)} · ${escapeHTML(order.time)}
+                </td>
+                <td>
+                  <span class="status">
+                    ${escapeHTML(order.status)}
+                  </span>
+                </td>
+              </tr>
+            `).join('')
+          : `
+              <tr>
+                <td colspan="5" style="text-align:center;padding:24px">
+                  No orders yet.
+                </td>
+              </tr>
+            `;
+
+      } catch (error) {
+        console.error('Could not load staff dashboard:', error);
+
+        body.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center;padding:24px">
+              Could not connect to the server.
+            </td>
+          </tr>
+        `;
+      }
     }
+
 
 
     // =====================================================
