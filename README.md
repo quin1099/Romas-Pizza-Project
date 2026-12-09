@@ -41,32 +41,31 @@ Roma's Pizza is a responsive web application that lets customers browse a pizza 
 | Express 5 | Backend web server and API |
 | MongoDB Atlas and Mongoose | Database and data modeling (orders collection) |
 | dotenv | Loads the database connection string from a `.env` file |
-| HTML, CSS, JavaScript | Frontend (served from `public/`) |
+| HTML, CSS, JavaScript | Frontend (served from the project folder) |
 | GitHub | Version control |
 
 ## Project Structure
 
 ```
-romas-pizza/
+Romas-Pizza-Project/
 ├── server.js          Express server, Mongoose order model, and API routes
+├── index.html         Page markup and JavaScript
+├── style.css          Styling (includes mobile rules)
 ├── package.json
 ├── .env               Your database connection string (not committed)
 ├── .env.example       Template for the .env file
-├── .gitignore         Keeps .env and node_modules out of GitHub
-└── public/
-    ├── index.html     Page markup and JavaScript
-    └── style.css      Styling (includes mobile rules)
+└── .gitignore         Keeps .env and node_modules out of GitHub
 ```
 
 ## How to Run
 
 1. Install [Node.js](https://nodejs.org/).
-2. Open a terminal in the `romas-pizza` folder.
+2. Open a terminal in the project folder (the folder that contains `server.js` and `package.json`).
 3. Install dependencies:
    ```
    npm install
    ```
-4. Create a file named `.env` in the `romas-pizza` folder. Copy `.env.example` and fill in the real connection string from MongoDB Atlas:
+4. Create a file named `.env` in the project folder. Copy `.env.example` and fill in the real connection string from MongoDB Atlas:
    ```
    MONGO_URI=mongodb+srv://USERNAME:PASSWORD@YOUR-CLUSTER.mongodb.net/romas-pizza?retryWrites=true&w=majority
    ```
