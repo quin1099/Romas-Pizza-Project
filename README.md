@@ -1,297 +1,113 @@
-# Romas-Pizza-Project
-Roma's Pizza Online Ordering & Delivery Scheduling System
+# Roma's Pizza Online Ordering & Delivery Scheduling System
 
-BACS 350 – Group Project
-Team Name: The ScrumBags
-
-Project Overview
-
-Roma's Pizza Online Ordering & Delivery Scheduling System is a responsive web application designed to make ordering pizza easier and more convenient for customers while helping restaurant staff manage incoming orders.
-
-The application allows customers to browse the restaurant menu, customize pizzas, manage a shopping cart, choose pickup or delivery, schedule a requested fulfillment time, and submit orders online.
-
-Restaurant staff will have access to an administrative dashboard where they can view incoming orders, review scheduled fulfillment times, and update order statuses.
-
-The goal is to create a realistic full-stack application that provides a simple customer ordering experience and an organized restaurant order-management system.
-
-Team Members
-Name	Scrum Role
-Eric Quintana	Product Owner
-David Agbosse	Scrum Master
-Cade Huggins	Developer
-Simon Herz	Team Contributor
-Project Objectives
-Create an easy-to-use online pizza ordering experience.
-Allow customers to browse menu categories and view item prices.
-Support pizza customization, including sizes and toppings.
-Provide shopping cart functionality with automatic subtotal calculations.
-Allow customers to register and sign in.
-Support both pickup and delivery orders.
-Allow customers to schedule requested pickup or delivery times.
-Provide order confirmation and status updates.
-Give restaurant staff the ability to view and manage incoming orders.
-Develop a responsive interface for desktop and mobile devices.
-Main Features
-Customer Features
-Menu Browsing
-Browse pizza, sides, and drink categories.
-View item names, descriptions, and prices.
-Pizza Customization
-Select pizza sizes.
-Add or remove toppings.
-View updated prices based on selections.
-Shopping Cart
-Add menu items to the cart.
-Update item quantities.
-Remove unwanted items.
-View the current order subtotal.
-Customer Authentication
-Create a customer account.
-Sign in with existing credentials.
-Associate orders with customer accounts.
-Pickup and Delivery
-Choose pickup or delivery at checkout.
-Enter delivery information when applicable.
-Select an available fulfillment time.
-Order Confirmation and Tracking
-Review order details before submission.
-Receive a unique order identifier.
-View the current order status.
-Restaurant Staff Features
-Access a protected staff dashboard.
-View incoming customer orders.
-Review order items and customizations.
-View scheduled pickup and delivery times.
-Update order statuses.
-
-Proposed order statuses include:
-
-Received
-Preparing
-Ready / Out for Delivery
-Completed
-Technology Stack
-
-The project is designed around the MERN stack.
-
-Technology	Purpose
-MongoDB	Database for storing users, menu items, and orders
-Express.js	Backend web framework and API development
-React.js	Frontend user interface
-Node.js	Server-side JavaScript runtime
-GitHub	Version control and team collaboration
-
-Additional libraries and tools may be incorporated as development progresses.
-
-Proposed Project Structure
-text
-romas-pizza-ordering/
-│
-├── client/
-│   ├── public/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── services/
-│       └── App.jsx
-│
-├── server/
-│   ├── config/
-│   ├── models/
-│   ├── routes/
-│   ├── controllers/
-│   ├── middleware/
-│   └── server.js
-│
-├── docs/
-│   └── project-documentation/
-│
-├── README.md
-└── .gitignore
-
-
-Note: This is the proposed directory structure. It will be updated to reflect the actual repository as development progresses.
-
-Database Design
-
-The application is expected to use MongoDB to store the following information:
-
-Users
-
-User ID
-Name
-Email
-Password hash
-Account role (Customer or Staff/Admin)
-
-Menu Items
-
-Item ID
-Name
-Description
-Category
-Base price
-Available customization options
-
-Orders
-
-Order ID
-Customer information
-Selected menu items
-Quantities and customizations
-Order total
-Fulfillment method
-Delivery address (when applicable)
-Scheduled fulfillment time
-Order status
-Customer Ordering Workflow
-
-The primary customer workflow is:
-
-Visit the home page and browse the menu.
-Select a menu item.
-Customize pizza size and toppings.
-Add items to the shopping cart.
-Review and edit the cart.
-Sign in or create an account if necessary.
-Choose pickup or delivery.
-Select an available fulfillment time.
-Review and submit the order.
-Receive order confirmation and view order status.
-Staff Workflow
-Staff member signs in.
-Opens the administrative order dashboard.
-Reviews incoming orders.
-Checks order details and scheduled fulfillment times.
-Updates order statuses as orders are prepared and fulfilled.
-Development Methodology
-
-The ScrumBags team is following Agile development principles and using Scrum practices to organize project development.
-
-The team uses a product backlog to prioritize development tasks and a Kanban board to monitor task progress.
-
-Our workflow includes:
-
-Sprint planning and task assignments.
-Regular team communication and progress updates.
-Backlog prioritization.
-Code development and integration.
-Feature testing and review.
-Sprint retrospectives and process improvements.
-Getting Started
-
-The following instructions describe the intended local development setup once the application source code and configuration files are available.
-
-Prerequisites
-Node.js and npm
-MongoDB or a MongoDB Atlas connection
-Git
-A code editor such as Visual Studio Code
-Installation
-
-Clone the repository:
-
-bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-
-
-Navigate into the project directory:
-
-bash
-cd romas-pizza-ordering
-
-
-Install frontend dependencies:
-
-bash
-cd client
-npm install
-
-
-Install backend dependencies:
-
-bash
-cd ../server
-npm install
-
-Environment Variables
-
-Create an environment configuration file in the server directory.
-
-Example:
-
-env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_secret
-
-
-Do not commit actual passwords, database credentials, or secret keys to GitHub.
-
-Running the Application
-
-Start the backend server:
-
-bash
-cd server
-npm run dev
-
-
-Start the frontend in a separate terminal:
-
-bash
-cd client
-npm run dev
-
-
-Note: These commands assume the corresponding package scripts have been configured. Actual setup instructions will be updated to match the implemented application.
-
-Project Scope
-
-The initial course version will focus on the primary ordering and order-management workflows.
-
-Included functionality:
-
-Menu browsing
-Pizza customization
-Shopping cart
-Customer registration and authentication
-Pickup and delivery selection
-Order scheduling
-Order submission
-Order confirmation and status
-Staff order management
-
-Live payment processing is outside the initial required scope. Checkout may represent the payment step without integrating an actual payment provider.
-
-Security and Quality Requirements
-
-The team intends to follow these technical practices:
-
-Passwords must be securely hashed rather than stored as plain text.
-Administrative functionality must require authorization.
-User input must be validated.
-Submitted orders should persist in the database.
-The interface should support desktop and mobile screen sizes.
-Code should be organized into reusable and maintainable components.
-Contribution Guidelines
-
-Team members should follow these practices when contributing:
-
-Coordinate tasks with the team before beginning major changes.
-Pull the latest repository changes before starting development.
-Use descriptive branch names for feature development.
-Write clear and descriptive commit messages.
-Test changes before submitting them.
-Review changes before merging into the main branch.
-Keep documentation updated when functionality changes.
-Academic Project Information
-
-Course: BACS 350
-Project: Roma's Pizza Online Ordering & Delivery Scheduling System
+BACS 350 – Group Project  
 Team: The ScrumBags
-Project Deliverables: Project Proposal and Progress Report
 
-This project is being developed as part of a university course to demonstrate full-stack web development, database integration, software project management, and Agile collaboration.
+## Project Overview
 
-Team ScrumBags – BACS 350
+Roma's Pizza is a responsive web application that lets customers browse a pizza menu, customize pizzas, build a cart, choose pickup or delivery, pick a requested time, and submit an order. Customers can check the status of an order afterward. Restaurant staff sign in to a dashboard where they see incoming orders and update each order's status. Orders are stored in MongoDB, so they are still there after the server restarts.
+
+## Team Members
+
+| Name | Scrum Role |
+|---|---|
+| Eric Quintana | Product Owner |
+| David Agbosse | Scrum Master |
+| Cade Huggins | Developer |
+| Simon Herz | Team Contributor and Tester |
+
+## Features
+
+**Customers**
+- Browse the menu (pizzas, sides, drinks) with prices
+- Customize pizza size and toppings, with the price updating
+- Shopping cart with quantity changes, tax, and delivery fee
+- Pickup or delivery, with a delivery address required for delivery
+- Choose a date and a requested time slot (past dates and times that have already passed today are not allowed)
+- Order confirmation with an order number
+- Check order status with the order number and phone number
+- Responsive layout for desktop and mobile, including mobile navigation links
+
+**Restaurant staff**
+- Staff sign-in (password protected)
+- Dashboard showing incoming orders, requested times, and totals
+- Change an order's status: Received, Preparing, Ready, Completed, or Cancelled
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Server runtime |
+| Express 5 | Backend web server and API |
+| MongoDB Atlas and Mongoose | Database and data modeling (orders collection) |
+| dotenv | Loads the database connection string from a `.env` file |
+| HTML, CSS, JavaScript | Frontend (served from `public/`) |
+| GitHub | Version control |
+
+## Project Structure
+
+```
+romas-pizza/
+├── server.js          Express server, Mongoose order model, and API routes
+├── package.json
+├── .env               Your database connection string (not committed)
+├── .env.example       Template for the .env file
+├── .gitignore         Keeps .env and node_modules out of GitHub
+└── public/
+    ├── index.html     Page markup and JavaScript
+    └── style.css      Styling (includes mobile rules)
+```
+
+## How to Run
+
+1. Install [Node.js](https://nodejs.org/).
+2. Open a terminal in the `romas-pizza` folder.
+3. Install dependencies:
+   ```
+   npm install
+   ```
+4. Create a file named `.env` in the `romas-pizza` folder. Copy `.env.example` and fill in the real connection string from MongoDB Atlas:
+   ```
+   MONGO_URI=mongodb+srv://USERNAME:PASSWORD@YOUR-CLUSTER.mongodb.net/romas-pizza?retryWrites=true&w=majority
+   ```
+   The database name is `romas-pizza` and orders are saved in the `orders` collection. Ask a teammate for the shared connection string. Never commit the `.env` file.
+5. Start the server:
+   ```
+   npm start
+   ```
+   The terminal should print `MongoDB connected` and `Roma's Pizza is running at http://localhost:3000`.
+6. Open http://localhost:3000 in a browser.
+
+**Staff sign-in:** the default demo password is `roma-staff`. To use a different password, add `STAFF_PASSWORD=yourpassword` to the `.env` file.
+
+**Atlas access:** the cluster's Network Access list must allow the computer running the server (for class use it is open to all addresses).
+
+## API Routes
+
+| Method | Route | Access | Purpose |
+|---|---|---|---|
+| GET | `/api/menu` | Public | Menu and base prices |
+| POST | `/api/orders` | Public | Submit an order |
+| GET | `/api/orders/:id/lookup?phone=` | Public | Customer order status |
+| POST | `/api/staff/login` | Public | Staff sign-in, returns a token |
+| GET | `/api/orders` | Staff | List all orders |
+| PATCH | `/api/orders/:id/status` | Staff | Update an order's status |
+| GET | `/api/admin/stats` | Staff | Dashboard totals |
+
+Staff routes require the header `x-staff-token`, which the dashboard receives after signing in.
+
+## Server-Side Checks
+
+The server does not trust the browser. When an order is submitted it checks that the required fields are present, that a delivery address is given for delivery, that each menu item and quantity is valid, and that the requested date and time are valid and not in the past. It calculates prices, tax, and the delivery fee itself.
+
+## Current Limitations and Future Work
+
+- Customer registration and login are not built. Customers place orders as guests.
+- Staff sign-in uses a single shared demo password.
+- Payments are not processed. Checkout represents the payment step only.
+- The frontend is plain HTML, CSS, and JavaScript. A React frontend was part of the original MERN plan.
+- Possible additions: customer accounts, saved addresses, promotions, and delivery tracking.
+
+## Development Method
+
+The team followed Agile and Scrum practices with a product backlog and Kanban board, and tested the customer and staff workflows before submission.

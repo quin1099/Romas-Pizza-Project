@@ -907,7 +907,9 @@ footer p {
 }
 
 @media (max-width:800px) {
-    .navlinks { display:none; }
+    .nav { flex-wrap:wrap; gap:10px 16px; }
+    .navlinks { order:3; width:100%; justify-content:space-between; gap:8px; overflow-x:auto; white-space:nowrap; padding-bottom:2px; }
+    .navlinks a { font-size:0.82rem; }
     .hero { grid-template-columns:1fr; padding-top:38px; }
     .hero-art { min-height:260px; }
     .features { grid-template-columns:1fr; }
@@ -922,4 +924,14 @@ footer p {
     .cart-button { padding:10px 12px; }
     h1 { letter-spacing:-1.3px; }
     .choice-row { grid-template-columns:1fr; }
+}
+
+
+/* Status dropdown in the staff dashboard */
+.status-select {
+  padding: 6px 10px;
+  border: 1px solid #d9c9b3;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
 }

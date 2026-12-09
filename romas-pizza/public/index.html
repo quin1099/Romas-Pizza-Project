@@ -12,7 +12,7 @@
   <header>
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#home"><span class="logo">R</span><span>ROMA'S <span style="color:var(--ink)">PIZZA</span></span></a>
-      <div class="navlinks"><a href="#menu">Menu</a><a href="#order">Order online</a><a href="#staff">Staff dashboard</a></div>
+      <div class="navlinks"><a href="#menu">Menu</a><a href="#order">Order online</a><a href="#track">Track order</a><a href="#staff">Staff dashboard</a></div>
       <button class="cart-button" onclick="document.querySelector('#order').scrollIntoView({behavior:'smooth'})">Your order (<span id="nav-count">0</span>)</button>
     </nav>
   </header>
@@ -75,6 +75,17 @@
       </section>
     </div>
 
+      <!-- Customer order status lookup -->
+      <section class="content" id="track">
+        <div class="section-head"><div><div class="eyebrow">Already ordered?</div><h2>Check your order status</h2><p>Enter your order number and the phone number you used.</p></div></div>
+        <div class="panel" style="max-width:520px">
+          <div class="field"><label for="lookup-id">Order number</label><input id="lookup-id" type="number" min="1" placeholder="1"></div>
+          <div class="field"><label for="lookup-phone">Phone number</label><input id="lookup-phone" type="tel" placeholder="555-555-5555"></div>
+          <button class="primary full" onclick="lookupOrder()">Check status</button>
+          <div class="notice" id="lookup-result" role="status"></div>
+        </div>
+      </section>
+
       <!-- Staff Order Dashboard -->
       <section class="content admin" id="staff">
       
@@ -97,6 +108,15 @@
                   Refresh dashboard
               </button>
           </div>
+          <!-- Staff sign-in -->
+          <div class="panel" id="staff-login" style="max-width:520px">
+              <h3>Staff sign in</h3>
+              <div class="field"><label for="staff-password">Staff password</label><input id="staff-password" type="password" placeholder="Enter the staff password" onkeydown="if(event.key==='Enter')staffLogin()"></div>
+              <button class="primary full" onclick="staffLogin()">Sign in</button>
+              <p id="staff-login-message" style="margin-top:12px;color:#8f1d1d"></p>
+          </div>
+          <div id="staff-content" style="display:none">
+          <button class="secondary" onclick="staffLogout()" style="margin-bottom:16px">Sign out</button>
           <!-- Summary cards displaying order statistics -->
           <div class="admin-grid">
               <!-- Total number of orders -->
@@ -144,6 +164,7 @@
                       </tr>
                   </tbody>
               </table>      
+          </div>
           </div>
           <!-- Project information and future development notes -->
       </section>
@@ -203,6 +224,44 @@
 
     // Display the current year in the footer.
     document.getElementById('year').textContent = yyyy;
+
+    // Turn a time like "2:30 PM" into minutes after midnight.
+    function slotToMinutes(label) {
+      const match = /^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(label);
+      let hours = Number(match[1]) % 12;
+
+      if (match[3] === 'PM') {
+        hours += 12;
+      }
+
+      return hours * 60 + Number(match[2]);
+    }
+
+    // Disable time choices that have already passed when ordering for today.
+    function refreshTimeSlots() {
+      const timeSelect = document.getElementById('order-time');
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const isToday = dateInput.value === today;
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+      Array.from(timeSelect.options).forEach(option => {
+        if (!option.value) {
+          return;
+        }
+
+        option.disabled = isToday && slotToMinutes(option.value) <= nowMinutes;
+      });
+
+      // Clear the selection if the chosen time is no longer available.
+      if (timeSelect.selectedOptions[0] && timeSelect.selectedOptions[0].disabled) {
+        timeSelect.value = '';
+      }
+    }
+
+    dateInput.addEventListener('change', refreshTimeSlots);
+    document.getElementById('order-time').addEventListener('focus', refreshTimeSlots);
+    refreshTimeSlots();
 
 
     // =====================================================
@@ -503,6 +562,9 @@
       // Clear the requested time and special instructions.
       document.getElementById('order-time').value = '';
       document.getElementById('order-notes').value = '';
+
+      // Update which times are available for today.
+      refreshTimeSlots();
     }
 
 
@@ -682,10 +744,30 @@
 
       try {
         // Retrieve the order list and dashboard statistics.
+        const token = sessionStorage.getItem('staffToken');
+
+        // Staff must sign in before the dashboard loads.
+        if (!token) {
+          showStaffLogin();
+          return;
+        }
+
+        const headers = { 'x-staff-token': token };
+
         const [ordersResponse, statsResponse] = await Promise.all([
-          fetch('/api/orders'),
-          fetch('/api/admin/stats')
+          fetch('/api/orders', { headers }),
+          fetch('/api/admin/stats', { headers })
         ]);
+
+        // A rejected token means the staff member needs to sign in again.
+        if (ordersResponse.status === 401 || statsResponse.status === 401) {
+          sessionStorage.removeItem('staffToken');
+          showStaffLogin();
+          return;
+        }
+
+        document.getElementById('staff-login').style.display = 'none';
+        document.getElementById('staff-content').style.display = 'block';
 
         if (!ordersResponse.ok || !statsResponse.ok) {
           throw new Error('Could not load dashboard data.');
@@ -715,9 +797,15 @@
                   ${escapeHTML(order.date)} · ${escapeHTML(order.time)}
                 </td>
                 <td>
-                  <span class="status">
-                    ${escapeHTML(order.status)}
-                  </span>
+                  <select class="status-select"
+                    onchange="updateStatus(${Number(order.id)}, this.value)">
+                    ${['Received', 'Preparing', 'Ready', 'Completed', 'Cancelled']
+                      .map(status => `
+                        <option value="${status}"
+                          ${status === order.status ? 'selected' : ''}>
+                          ${status}
+                        </option>`).join('')}
+                  </select>
                 </td>
               </tr>
             `).join('')
@@ -742,6 +830,114 @@
       }
     }
 
+
+
+    // =====================================================
+    // 11B. STAFF LOGIN, STATUS UPDATES, AND ORDER LOOKUP
+    // =====================================================
+
+    // Show the staff sign-in box and hide the dashboard.
+    function showStaffLogin() {
+      document.getElementById('staff-login').style.display = 'block';
+      document.getElementById('staff-content').style.display = 'none';
+    }
+
+    // Sign a staff member in with the staff password.
+    async function staffLogin() {
+      const password = document.getElementById('staff-password').value;
+      const message = document.getElementById('staff-login-message');
+
+      try {
+        const response = await fetch('/api/staff/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          message.textContent = result.error || 'Sign in failed.';
+          return;
+        }
+
+        sessionStorage.setItem('staffToken', result.token);
+        document.getElementById('staff-password').value = '';
+        message.textContent = '';
+        renderAdmin();
+      } catch (error) {
+        message.textContent = 'Could not connect to the server.';
+      }
+    }
+
+    // Sign the staff member out.
+    function staffLogout() {
+      sessionStorage.removeItem('staffToken');
+      showStaffLogin();
+    }
+
+    // Save a new order status chosen from the dashboard dropdown.
+    async function updateStatus(orderId, status) {
+      try {
+        const response = await fetch(`/api/orders/${orderId}/status`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-staff-token': sessionStorage.getItem('staffToken') || ''
+          },
+          body: JSON.stringify({ status })
+        });
+
+        // Ask the staff member to sign in again if the token is rejected.
+        if (response.status === 401) {
+          staffLogout();
+          return;
+        }
+      } catch (error) {
+        console.error('Could not update the order status:', error);
+      }
+
+      renderAdmin();
+    }
+
+    // Let a customer check an order using the order number and phone.
+    async function lookupOrder() {
+      const id = document.getElementById('lookup-id').value.trim();
+      const phone = document.getElementById('lookup-phone').value.trim();
+      const box = document.getElementById('lookup-result');
+
+      function show(message, error) {
+        box.textContent = message;
+        box.style.background = error ? '#fff0ed' : '#e8f5ed';
+        box.style.color = error ? '#8f1d1d' : '#22583b';
+        box.classList.add('show');
+      }
+
+      if (!id || !phone) {
+        return show('Please enter your order number and phone number.', true);
+      }
+
+      try {
+        const response = await fetch(
+          `/api/orders/${encodeURIComponent(id)}/lookup` +
+          `?phone=${encodeURIComponent(phone)}`
+        );
+        const result = await response.json();
+
+        if (!response.ok) {
+          return show(result.error || 'Order not found.', true);
+        }
+
+        show(
+          `Order #${result.id} is ${result.status}. ` +
+          `${result.fulfillment} on ${result.date} at ${result.time}. ` +
+          `Total: ${money(result.total)}.`,
+          false
+        );
+      } catch (error) {
+        show('Could not connect to the order server.', true);
+      }
+    }
 
 
     // =====================================================
