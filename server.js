@@ -10,6 +10,11 @@ app.use(express.json());
 // Serve your website files from the public folder.
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Open main.html when someone visits the website.
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'main.html'));
+});
+
 // Store orders in memory for this demo.
 let orders = [];
 let nextOrderId = 1;
