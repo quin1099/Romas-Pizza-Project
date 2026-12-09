@@ -75,12 +75,84 @@
       </section>
     </div>
 
-    <section class="content admin" id="staff">
-      <div class="section-head"><div><div class="eyebrow">For the team</div><h2>Staff order dashboard</h2><p>A simple preview of how restaurant staff could monitor incoming orders.</p></div><button class="secondary" onclick="renderAdmin()">Refresh dashboard</button></div>
-      <div class="admin-grid"><div class="stat"><small>Orders in this demo</small><strong id="stat-orders">0</strong></div><div class="stat"><small>Items ordered</small><strong id="stat-items">0</strong></div><div class="stat"><small>Demo order value</small><strong id="stat-sales">$0.00</strong></div></div>
-      <div class="order-table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Fulfillment</th><th>Requested time</th><th>Status</th></tr></thead><tbody id="admin-orders"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">No demo orders yet. Submit an order to see it here.</td></tr></tbody></table></div>
-      <p class="admin-note">Project note: This dashboard is a front-end demonstration. A production version would connect to the Node/Express API and MongoDB, use real authentication for staff, and save orders persistently.</p>
-    </section>
+      <!-- Staff Order Dashboard -->
+      <section class="content admin" id="staff">
+      
+          <!-- Dashboard heading and refresh button -->
+          <div class="section-head">
+      
+              <div>
+                  <div class="eyebrow">For the team</div>
+      
+                  <h2>Staff order dashboard</h2>
+      
+                  <p>
+                      A simple preview of how restaurant staff could
+                      monitor incoming orders.
+                  </p>
+              </div>
+      
+              <!-- Refresh the dashboard information -->
+              <button class="secondary" onclick="renderAdmin()">
+                  Refresh dashboard
+              </button>
+          </div>
+          <!-- Summary cards displaying order statistics -->
+          <div class="admin-grid">
+              <!-- Total number of orders -->
+              <div class="stat">
+                  <small>Orders in this demo</small>
+                  <strong id="stat-orders">0</strong>
+              </div>
+              <!-- Total number of items ordered -->
+              <div class="stat">
+                  <small>Items ordered</small>
+                  <strong id="stat-items">0</strong>
+              </div>
+              <!-- Total value of demo orders -->
+              <div class="stat">
+                  <small>Demo order value</small>
+                  <strong id="stat-sales">$0.00</strong>
+              </div>
+          </div>
+          <!-- Table displaying incoming customer orders -->
+          <div class="order-table-wrap">
+              <table>
+                  <!-- Column headings -->
+                  <thead>
+                      <tr>
+                          <th>Order</th>
+                          <th>Customer</th>
+                          <th>Fulfillment</th>
+                          <th>Requested time</th>
+                          <th>Status</th>
+                      </tr>
+                  </thead>
+                  <!-- Order information appears here -->
+                  <tbody id="admin-orders">
+                      <!-- Default message when there are no orders -->
+                      <tr>
+                          <td
+                              colspan="5"
+                              style="text-align: center;
+                                     color: var(--muted);
+                                     padding: 24px;"
+                          >
+                              No demo orders yet.
+                              Submit an order to see it here.
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>      
+          </div>
+          <!-- Project information and future development notes -->
+          <p class="admin-note">
+              Project note: This dashboard is a front-end demonstration.
+              A production version would connect to the Node/Express API
+              and MongoDB, use real authentication for staff, and save
+              orders persistently.
+          </p>
+      </section>
   </main>
 
   <footer><div class="footer-inner"><div><strong>ROMA'S PIZZA</strong><p>Good food, good company, one slice at a time.</p></div><div class="footer-links"><a href="#menu">Menu</a><a href="#order">Order online</a><a href="#staff">Staff dashboard</a></div><small>© <span id="year"></span> Roma's Pizza • Student project demo</small></div></footer>
