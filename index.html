@@ -417,6 +417,27 @@
       // Refresh the cart to update the delivery fee and total.
       renderCart();
     }
+    // =====================================================
+    // Reset the inputs for the checkout cart
+    // =====================================================
+
+    
+      function resetCheckoutInputs() {
+        // Find the checkout form.
+        const checkoutForm = document.getElementById('checkout-form');
+      
+        // Reset all inputs in the form to their original values.
+        if (checkoutForm) {
+          checkoutForm.reset();
+        }
+      
+        // Hide the delivery address field if it is displayed.
+        const addressSection = document.getElementById('address-section');
+      
+        if (addressSection) {
+          addressSection.style.display = 'none';
+        }
+      }
 
 
     // =====================================================
@@ -490,6 +511,8 @@
       // Refresh the cart and the admin dashboard.
       renderCart();
       renderAdmin();
+      // Reset the checkout form after submitting the order.
+      resetCheckoutInputs();
 
       // Confirm the demo order and explain that no real payment occurred.
       showNotice(
